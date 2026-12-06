@@ -19,7 +19,7 @@ Seven classification algorithms were trained on the same stratified split. Hyper
  
 | Model | Hyperparameters tuned |
 |---|---|
-| Logistic Regression | `C`, `penalty` |
+| Logistic Regression | none |
 | K-Nearest Neighbors | `n_neighbors`, `weights`, `p` |
 | Decision Tree | `max_depth`, `min_samples_leaf`, `criterion` |
 | Random Forest | `n_estimators`, `max_depth`, `min_samples_leaf`, `max_features` |
