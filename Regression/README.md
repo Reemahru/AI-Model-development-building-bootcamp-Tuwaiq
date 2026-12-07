@@ -26,6 +26,7 @@ All behavioural features use **only June–September 2026** data (one row per cu
 | Variety | `category_diversity` |
 | Time-based | `spend_last_30days` |
 | Profile | `age`, `household_size`, `annual_income_sar`, `customer_tenure_days`, `tenure_missing`, `marketing_opt_in`, city and channel dummies |
+
 **Final feature matrix:** 420 customers × 22 features.
 ## Model Implementation
  
