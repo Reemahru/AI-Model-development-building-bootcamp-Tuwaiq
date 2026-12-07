@@ -13,6 +13,24 @@ Predicting whether a customer will become a **high spender next month**, and com
 - **Customer profiles:** age, household size, annual income, city, loyalty tier, preferred channel, marketing opt-in, customer since, support tickets, app sessions.
 - **Transactions:** order date, sales channel, product category, quantity, item subtotal, discount, shipping fee, refund amount, order status, payment method, promo code.
 - The tables are linked by `customer_id` (one customer → many orders).
+
+- ## Feature
+ 
+All behavioural features use **only June–September 2026** data (one row per customer).
+ 
+| Category | Features |
+|---|---|
+| RFM | `frequency`, `recency_days` |
+| Order behaviour | `median_order_value`, `avg_order_value` |
+| Discounts | `total_discount` |
+| Cancellations | `cancellation_rate` |
+| Variety | `category_diversity` |
+| Time-based | `spend_last_30days` |
+| Profile | `age`, `household_size`, `annual_income_sar`, `customer_tenure_days`, `tenure_missing`, `marketing_opt_in`, city and channel dummies |
+ 
+`loyalty_tier`, `support_tickets_90d` and `app_sessions_30d` were **excluded** because of possible data leakage.
+ 
+**Final feature matrix:** 420 customers × 22 features
  ## Model Implementation
  
 Seven classification algorithms were trained on the same stratified split. Hyperparameters were tuned with **5-fold GridSearchCV** using **F1** as the selection metric.
